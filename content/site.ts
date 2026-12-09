@@ -19,7 +19,7 @@ export const site = {
   photo: "/images/profile.jpg",
   cvPath: "/cv/oscar-santos-cv.pdf",
   location: "Caloocan City, Metro Manila, Philippines",
-  availability: "Open to Tech Lead and senior full-stack roles, remote or Metro Manila.",
+  availability: "Open to Tech Lead and senior full-stack roles, remote or in Metro Manila.",
   knowsAbout: [
     "C#",
     ".NET",

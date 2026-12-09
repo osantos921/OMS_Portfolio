@@ -1,6 +1,6 @@
 ## The problem
 
-HR teams screening hundreds of resumes skim them, and that's where both bias and missed candidates come from. Tools that hand back an opaque "AI score" make it worse: nobody can explain why candidate A beat candidate B.
+HR teams screening hundreds of resumes end up skimming them, and that's where both bias and missed candidates come from. Tools that hand back an opaque "AI score" make it worse: nobody can explain why candidate A beat candidate B.
 
 ## Approach
 
@@ -10,7 +10,7 @@ Split the job:
 - **Plain TypeScript computes the 0–100 score** from those judgments and the job's weights.
 - A recruiter shortlists, interviews or rejects. The AI never moves a candidate.
 
-<Callout type="decision" title="Why split it this way">
+<Callout type="decision" title="Why split it this way?">
   A score computed in code is reproducible: same judgments, same weights, same number. When a
   recruiter asks "why 72?", the app shows the criteria and evidence behind it.
 </Callout>
@@ -18,9 +18,9 @@ Split the job:
 ## Challenges
 
 - **Cost for small clients.** Free by default. The rules engine runs without an API key, and adding a key upgrades the parser. Settings shows which engine is active.
-- **One codebase, two platforms.** Capacitor wraps the same Vite build for Android. There's also an offline mode with no backend so the app can be demoed anywhere.
-- **Applicant data retention.** A scheduled `retention-sweep` edge function deletes data on time. Nobody has to remember.
-- **Shipping discipline.** The deploy script fails without a release note, and staff acknowledge each one in a "What's new" pop-up. That came from a real complaint: "what changed?"
+- **One codebase, two platforms.** Capacitor wraps the same Vite build for Android. There's also an offline mode with no backend, so the app can be demoed anywhere.
+- **Applicant data retention.** A scheduled `retention-sweep` edge function deletes data on schedule. Nobody has to remember.
+- **Shipping discipline.** The deploy script fails without a release note, and staff acknowledge each one in a "What's new" pop-up. That came from a real complaint: "What changed?"
 - **Renaming a live product** (AI Recruiter → VAHub) without breaking storage keys, the Android app ID or calendar UIDs. Only display strings changed.
 
 ## Outcome

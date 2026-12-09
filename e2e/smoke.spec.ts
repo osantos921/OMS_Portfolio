@@ -89,7 +89,7 @@ test.describe("360px viewport", () => {
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Case Studies" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Case studies" })).toBeVisible();
   });
 });
 

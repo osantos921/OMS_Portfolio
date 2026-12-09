@@ -12,7 +12,7 @@ export const experience: z.input<typeof ExperienceEntry>[] = [
     period: "2025 – Present",
     startYear: "2025",
     bullets: [
-      "ARK Tracking: designed and built a multi-tenant GPS and logistics SaaS: Fastify/Postgres API with row-level-security tenant isolation, React web app with three role surfaces, Expo driver app with an offline-first idempotent location queue. Documented in 19 ADRs and covered by 133 test files.",
+      "ARK Tracking: designed and built a multi-tenant GPS and logistics SaaS (Fastify/Postgres API with row-level-security tenant isolation, React web app with three role surfaces, Expo driver app with an offline-first idempotent location queue). Documented in 19 ADRs and covered by 133 test files.",
       "VAHub: shipped a resume-screening product (web + Android) that uses Claude for per-criterion assessment while keeping scoring deterministic in code. Live on Vercel.",
       "STSN Connect: extended a 26-module school ERP on Supabase. Led a zero-downtime merge of duplicate staff identity tables behind automated UAT gates.",
       "ClothingPOS: built a WPF/.NET 8 point-of-sale system with clean architecture, transactional stock movement and audited voids.",
@@ -52,7 +52,7 @@ export const experience: z.input<typeof ExperienceEntry>[] = [
   },
   {
     role: "Project Business Analyst · Telecom",
-    org: "Philippine Long Distance Telephone Company – PLDT",
+    org: "Philippine Long Distance Telephone Company (PLDT)",
     via: "WeSupport Inc.",
     period: "Apr 2015 – Sep 2015",
     startYear: "2015",

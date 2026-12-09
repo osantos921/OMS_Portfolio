@@ -23,7 +23,7 @@ export default function Image() {
     >
       <div style={{ display: "flex", fontSize: 30, color: c.muted }}>{site.name}</div>
       <div style={{ fontSize: 60, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1.1 }}>
-        I build the systems that hold a business&apos;s records together.
+        I build the systems that hold a company&apos;s records together.
       </div>
       <div
         style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 26, color: c.muted }}

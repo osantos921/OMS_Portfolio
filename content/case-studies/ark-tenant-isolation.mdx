@@ -1,6 +1,6 @@
 ## The problem
 
-Small Philippine delivery companies track drivers through group chats and phone calls. When a customer asks "where's my package?", the dispatcher calls the driver. Any product that fixes this holds live location data for many companies on one database. One missing `WHERE organization_id = ?` would leak one company's drivers to another. That isn't a bug you get to make twice.
+Small Philippine delivery companies track drivers through group chats and phone calls. When a customer asks "Where's my package?", the dispatcher calls the driver. Any product that fixes this holds live location data for many companies on one database. One missing `WHERE organization_id = ?` would leak one company's drivers to another. That isn't a bug you get to make twice.
 
 ## Why it mattered
 
@@ -26,7 +26,7 @@ Assume the application code _will_ eventually forget a filter, and make that har
 
 ## Challenges
 
-- **Phones with bad signal.** Drivers lose coverage in provincial areas. Fixes are written to SQLite first, with a client-generated ID so retries can't double-insert. Upload runs in batches of ≤100 that never mix shifts. Each server status has a defined outcome: 401 wipes the device, 403 keeps the queue because a suspended tenant may be restored within 7 days.
+- **Phones with bad signal.** Drivers lose coverage in provincial areas. GPS fixes are written to SQLite first, with a client-generated ID so retries can't double-insert. Upload runs in batches of up to 100 that never mix shifts. Each server status has a defined outcome: 401 wipes the device, 403 keeps the queue because a suspended tenant may be restored within 7 days.
 - **Never covert.** Tracking starts only from the driver's own tap. No remote start, no silent resume after reboot. The privacy disclosure is versioned and must be re-acknowledged when it changes.
 - **Zero budget.** No paid maps or geocoding. MapLibre + OpenFreeMap, and admins drop pins by hand. That turned out to be _more_ accurate for informal addresses ("beside the blue sari-sari store").
 - **File uploads as an attack surface.** Proof-of-delivery photos are typed by magic bytes, decoded with pixel limits, and re-encoded without metadata, which strips GPS EXIF and neutralizes polyglots.

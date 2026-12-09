@@ -116,7 +116,7 @@ export const skills: z.input<typeof SkillGroup>[] = [
       { name: "TOTP", proof: ["ark-tracking"] },
       { name: "Upload sanitization", proof: ["ark-tracking"] },
       { name: "CSP", proof: ["vahub"] },
-      { name: "Threat modelling", proof: ["ark-tracking"] },
+      { name: "Threat modeling", proof: ["ark-tracking"] },
       { name: "Data retention", proof: ["vahub"] },
     ],
   },

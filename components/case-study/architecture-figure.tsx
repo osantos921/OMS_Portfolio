@@ -53,7 +53,7 @@ export function ArchitectureFigure() {
         </svg>
       </div>
       <figcaption className="mt-2 text-sm text-muted">
-        Tenant scope is enforced twice: once in the API from the session, again in Postgres.
+        Tenant scope is enforced twice: once in the API from the session, and again in Postgres.
       </figcaption>
     </figure>
   );

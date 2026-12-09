@@ -40,7 +40,7 @@ export default function HomePage() {
           </p>
         </div>
         <h1 className="mt-6 max-w-4xl text-display text-balance">
-          I build the systems that hold a business&apos;s records together. Ledgers, deliveries,
+          I build the systems that hold a company&apos;s records together. Ledgers, deliveries,
           enrollments, hiring pipelines.
         </h1>
         <p className="mt-6 max-w-reading text-lg text-muted">{site.description}</p>

@@ -18,7 +18,7 @@ export function WorkIndex({ category }: { category?: Category }) {
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
       <PageHeader title="Projects">
         <p>
-          Production systems, shipped products and honest works-in-progress. Each one has a written
+          Production systems, shipped products and honest works in progress. Each one has a written
           reason behind it.
         </p>
       </PageHeader>

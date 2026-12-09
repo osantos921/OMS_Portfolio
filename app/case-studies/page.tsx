@@ -4,7 +4,7 @@ import { getCaseStudies, getProject } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Case Studies",
+  title: "Case studies",
   description:
     "Long-form write-ups: Postgres row-level security for a multi-tenant Fastify API, explainable AI resume scoring, and a zero-downtime identity migration.",
   path: "/case-studies",

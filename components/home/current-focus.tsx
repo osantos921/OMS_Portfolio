@@ -1,6 +1,6 @@
 const focus = [
-  "Taking ARK Tracking from pre-release to a first paying fleet",
-  "Growing VAHub from one company to multi-tenant",
+  "Taking ARK Tracking from pre-release to its first paying fleet",
+  "Growing VAHub from one company to many",
   "Moving into a Tech Lead role",
 ];
 

@@ -16,7 +16,7 @@ const howIWork = [
   "I write down why before how. ARK Tracking has 19 architecture decision records.",
   "I test the paths that lose money or data first.",
   "I ship with release notes. VAHub refuses to deploy without one.",
-  "I use AI assistants daily (Claude, Copilot). I decide what the system should do. They help me get there faster.",
+  "I use AI assistants daily (Claude, GitHub GitHub Copilot). I decide what the system should do. They help me get there faster.",
 ];
 
 export default function AboutPage() {
@@ -70,7 +70,7 @@ export default function AboutPage() {
         <p>
           Outside work I build for small Philippine businesses: a school ERP, a GPS logistics
           platform, a resume screener, a clothing-store POS. I use AI assistants daily (Claude,
-          Copilot). I decide what the system should do. They help me get there faster.
+          GitHub Copilot). I decide what the system should do. They help me get there faster.
         </p>
       </div>
 

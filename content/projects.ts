@@ -44,18 +44,18 @@ export const projects: ProjectInput[] = [
       "Pre-release. The full test suite runs, but background tracking has not yet been verified on real devices, and hosting, SMTP and payments are still open go-live decisions.",
     sections: {
       background:
-        'Small Philippine delivery companies track drivers through group chats and phone calls. When a customer asks "where\'s my package?", the dispatcher calls the driver. ARK Tracking is a multi-tenant GPS and logistics platform with three surfaces on one API: an organization app, a customer portal and a seller console.',
+        'Small Philippine delivery companies track drivers through group chats and phone calls. When a customer asks "Where\'s my package?", the dispatcher calls the driver. ARK Tracking is a multi-tenant GPS and logistics platform with three surfaces on one API: an organization app, a customer portal and a seller console.',
       problem:
         "Any product that fixes this holds live location data for many companies on one database. One missing `WHERE organization_id = ?` would leak one company's drivers to another. Location data for workers carries legal and ethical weight, and a single breach would end the product.",
       solution:
-        "Assume the application code will eventually forget a filter, and make that harmless. The org scope comes only from the server session, never from a route parameter. Every route must declare `config.access` or the server refuses to boot. Postgres enforces tenancy again with `SET LOCAL ROLE ark_tenant`, `app.org_id` and RLS policies with `WITH CHECK`. The domain runs inquiries → quotations → bookings → deliveries with proof of delivery → driver expense liquidation, all modelled as state machines.",
+        "Assume the application code will eventually forget a filter, and make that harmless. The org scope comes only from the server session, never from a route parameter. Every route must declare `config.access` or the server refuses to boot. Postgres enforces tenancy again with `SET LOCAL ROLE ark_tenant`, `app.org_id` and RLS policies with `WITH CHECK`. The domain runs inquiries → quotations → bookings → deliveries with proof of delivery → driver expense liquidation, all modeled as state machines.",
       architecture:
         "An npm-workspaces monorepo. `apps/api` is Fastify 5 with the Zod 4 type provider and Drizzle on node-postgres. `apps/web` is React 19, Vite, TanStack Query and Tailwind 4 with Radix/shadcn-style components. `apps/mobile` is Expo, kept outside the workspaces on purpose. `packages/shared` holds the Zod schemas, roles, permissions and pure logic used by both sides. Composite foreign keys `(organization_id, x_id)` block cross-tenant links, and the platform role has no grant on driver rows at all. Ops: a Docker stack, backup/restore scripts plus a restore drill, a threat model, privacy workflows, runbooks and a load-test script.",
       challenges: [
-        "Phones with bad signal. Fixes are written to an offline SQLite queue first, with client-generated point IDs so retries are idempotent. Backoff runs from 5 s to 15 min with jitter, and each HTTP status has an explicit outcome: 401 wipes the device, 403 keeps the queue.",
+        "Phones with bad signal. GPS fixes are written to an offline SQLite queue first, with client-generated point IDs so retries are idempotent. Backoff runs from 5 s to 15 min with jitter, and each HTTP status has an explicit outcome: 401 wipes the device, 403 keeps the queue.",
         "Never covert. Tracking starts only when the driver taps. There is no remote start and no silent resume after reboot.",
         "Zero budget (ADR-0015). MapLibre + OpenFreeMap, with pins dropped by admins instead of geocoding. Hand-placed pins also suit informal Philippine addresses. OSRM was rejected for its RAM cost.",
-        "File uploads as an attack surface (ADR-0013). Files are stored in Postgres behind a `FileStore` interface. The type comes from magic bytes, images are re-encoded to strip EXIF/GPS and neutralize polyglots, and PDFs are deny-list scanned for active content, inside Flate streams too.",
+        "File uploads as an attack surface (ADR-0013). Files are stored in Postgres behind a `FileStore` interface. The type comes from magic bytes, images are re-encoded to strip EXIF/GPS and neutralize polyglots, and PDFs are deny-list scanned for active content, including inside Flate streams.",
       ],
       lessons: [
         "Writing ADRs while building, not after, made later phases faster: Phase 6 logistics reused decisions from Phase 1 with no debate.",
@@ -112,7 +112,7 @@ export const projects: ProjectInput[] = [
       background:
         "VAHub (formerly AI Recruiter) is a resume-screening product for HR teams, live on the web and as an Android build. It was renamed in release 2026.10.9.",
       problem:
-        'HR teams screening hundreds of resumes skim them, and that\'s where both bias and missed candidates come from. Tools that hand back an opaque "AI score" make it worse: nobody can explain why candidate A beat candidate B.',
+        'HR teams screening hundreds of resumes end up skimming them, and that\'s where both bias and missed candidates come from. Tools that hand back an opaque "AI score" make it worse: nobody can explain why candidate A beat candidate B.',
       solution:
         "Split the job. Upload a resume (PDF, DOCX, TXT or a photo) or apply through a public careers page. The model parses it into a structured profile, then judges one requirement at a time, quoting evidence. Plain TypeScript computes the 0–100 score from those judgments and the job's weights. A recruiter shortlists, interviews or rejects. The AI never moves a candidate.",
       architecture:
@@ -120,8 +120,8 @@ export const projects: ProjectInput[] = [
       challenges: [
         "Cost for small clients. The rules engine runs free with no API key; adding `ANTHROPIC_API_KEY` switches to Claude for better parsing and OCR of photos and scans. Settings shows which engine is active.",
         "One codebase, two platforms. Capacitor wraps the same Vite build for Android, and an offline mode runs on browser storage when Supabase isn't configured, so the app can be demoed anywhere.",
-        "Applicant data retention. A scheduled `retention-sweep` edge function deletes old applicant data on time. Nobody has to remember.",
-        'Shipping discipline. The deploy script refuses to ship without a release note, and staff acknowledge each one in a "What\'s new" pop-up. That came from a real complaint: "what changed?"',
+        "Applicant data retention. A scheduled `retention-sweep` edge function deletes old applicant data on schedule. Nobody has to remember.",
+        'Shipping discipline. The deploy script refuses to ship without a release note, and staff acknowledge each one in a "What\'s new" pop-up. That came from a real complaint: "What changed?"',
         "Renaming a live product (AI Recruiter → VAHub) without breaking storage keys, the Android app ID or calendar UIDs. Only display strings changed.",
       ],
       lessons: [
@@ -144,10 +144,10 @@ export const projects: ProjectInput[] = [
     stack: ["React 19", "Supabase", "Zustand", "Playwright"],
     links: { caseStudy: "stsn-identity-consolidation" },
     honestStatus:
-      "Phase 5 UAT is currently failing on concrete identity mismatches, and Phase 6 is blocked by design. That is the gate working.",
+      "Phase 6 UAT is currently failing on concrete identity mismatches, and Phase 7 is blocked by design. That is the gate working.",
     sections: {
       background:
-        "STSN Connect is a school ERP in production use, with 26 modules: registrar, enrollment, class sectioning, scheduling, grading, curriculum, LMS, library, clinic, guidance, consultation, HR, payroll, accounting, cashier, student finance, student and guardian portals, and reports.",
+        "STSN Connect is a school ERP in production use, with 26 modules, including registrar, enrollment, class sectioning, scheduling, grading, curriculum, LMS, library, clinic, guidance, consultation, HR, payroll, accounting, cashier, student finance, student and guardian portals, and reports.",
       problem:
         "The ERP had two person tables, `teachers` and `employees`. HR and academics drifted apart, and parts of the UI matched people by email. Payroll, schedules and grades pointed at different records for the same human being. The school was in session: no downtime, no big-bang migration.",
       solution:
@@ -163,8 +163,8 @@ export const projects: ProjectInput[] = [
         'The audit views were the best investment. They turned "I think the data is clean" into a query that returns zero rows or doesn\'t.',
       ],
       next: [
-        "Resolve the identity mismatches that fail Phase 5 UAT.",
-        "Retire the legacy columns, only after UAT passes.",
+        "Resolve the identity mismatches that fail Phase 6 UAT.",
+        "Retire the legacy columns only after UAT passes.",
       ],
     },
   },
@@ -176,14 +176,14 @@ export const projects: ProjectInput[] = [
     // to "shipped" if so.
     status: "pre-release",
     year: "2025–present",
-    summary: "Paper enrollment forms were re-typed into the school's ERP by hand.",
+    summary: "Paper enrollment forms were retyped into the school's ERP by hand.",
     metric: { value: "1", label: "schema, owned by the ERP" },
     stack: ["TanStack Start", "shadcn/ui", "react-hook-form", "Zod", "Supabase"],
     links: {},
     sections: {
       background:
         "The public marketing site for the school behind STSN Connect, with online enrollment wired into the ERP.",
-      problem: "Paper enrollment forms were re-typed into the ERP.",
+      problem: "Paper enrollment forms were retyped into the ERP.",
       solution:
         "An online form wired to the ERP's database. Continuing students enter an LRN, and the site auto-fills their details from the ERP. Submissions land as `Pending` in the Registrar queue.",
       architecture:
@@ -210,14 +210,14 @@ export const projects: ProjectInput[] = [
     stack: ["WPF", ".NET 8", "MVVM", "EF Core", "SQLite"],
     links: {},
     honestStatus:
-      "Core is done. Reports and settings screens are deferred, and the UI says so instead of showing fake screens.",
+      "The core is done. Reports and settings screens are deferred, and the UI says so instead of showing fake screens.",
     sections: {
       background:
         "A desktop point-of-sale and inventory system for a clothing store, and the public proof of the .NET depth behind the rest of this portfolio.",
       problem:
         "A clothing retailer needed sizes and colors as real variants, VAT-correct receipts, and stock that can't drift.",
       solution:
-        "WPF on .NET 8 where completing a sale deducts stock and writes the movement in the same DB transaction. VAT handles inclusive and exclusive pricing, payments can be split, voids restore stock and are audited, and permissions are enforced in the service layer, not just by hiding buttons.",
+        "WPF on .NET 8, where completing a sale deducts stock and writes the movement in the same DB transaction. VAT handles inclusive and exclusive pricing, payments can be split, voids restore stock and are audited, and permissions are enforced in the service layer, not just by hiding buttons.",
       architecture:
         "Clean layering: Domain (pure POCOs) → Application (services, DTOs, `Cart`/`DiscountMath`) → Infrastructure (EF Core, repositories, BCrypt) → App (the WPF composition root). A move from SQLite to SQL Server or Postgres would only touch Infrastructure. ViewModel-first navigation with CommunityToolkit.Mvvm and one generic `DialogHostWindow`, so adding a dialog means one ViewModel, one UserControl and one DataTemplate. Unit and integration test projects cover the solution.",
       challenges: [
@@ -243,14 +243,14 @@ export const projects: ProjectInput[] = [
     confidential: true,
     sections: {
       background:
-        "Built at Opus MNL Inc., a hedge-fund administrator, where I have worked since 2016. JET is one of the fund accounting and NAV tools on my CV.",
+        "Built at Opus MNL Inc., a hedge fund administrator, where I have worked since 2016. JET is one of the fund accounting and NAV tools on my CV.",
       problem:
         "Opus was moving its fund accounting toward straight-through processing, and journal entries were part of that work.",
       solution: "I designed and built JET, the Journal Entry Tool, as the sole developer.",
       architecture:
         "A .NET / C# application. Details stay generic: this is internal fund-accounting software, so there are no client names and no internal screenshots here.",
       challenges: [
-        "As sole developer I owned it from requirements and design through deployment and production support.",
+        "As the sole developer, I owned it from requirements and design through deployment and production support.",
       ],
       lessons: [
         "Hedgeweek featured JET in October 2018 as part of Opus's move toward straight-through processing.",
@@ -276,7 +276,7 @@ export const projects: ProjectInput[] = [
       problem:
         "Each internal system needs an owner who knows it end to end, from requirements and design through deployment and production support.",
       solution:
-        "Delivered 35+ internal applications and APIs and am the sole developer and owner of 30 of them. Areas: Fund Accounting & NAV (JET, GL Import, NAV Inputs, Position Recon, Portfolio Import Tool, Allocation Import, Allocation Index Report); Treasury & Banking (Bank Recon Tool, Mass Wire Release, Banking Import Tool, Bank Account Opening, Bank Account Maintenance); Investor Relations (IR Hub / Investor Profile Management, Mass Redemption, Full Redemption, FA Distributions, Subpoena); APIs & Internal Platforms (Proxy API and ClickUp Time Tracking API in C# / MySQL, Compliance Hub, Composer, Ensemble, Launcher Application and others); HR & Performance (MOKRs & IDPs, Performance Management, Sales Target, Kudos, Employee Directory, Termination Wind Down).",
+        "I have delivered 35+ internal applications and APIs and am the sole developer and owner of 30 of them. Areas: Fund Accounting & NAV (JET, GL Import, NAV Inputs, Position Recon, Portfolio Import Tool, Allocation Import, Allocation Index Report); Treasury & Banking (Bank Recon Tool, Mass Wire Release, Banking Import Tool, Bank Account Opening, Bank Account Maintenance); Investor Relations (IR Hub / Investor Profile Management, Mass Redemption, Full Redemption, FA Distributions, Subpoena); APIs & Internal Platforms (Proxy API and ClickUp Time Tracking API in C# / MySQL, Compliance Hub, Composer, Ensemble, Launcher Application and others); HR & Performance (MOKRs & IDPs, Performance Management, Sales Target, Kudos, Employee Directory, Termination Wind Down).",
       architecture:
         ".NET / C# applications and REST APIs, including the Proxy API and ClickUp Time Tracking API built in C# on MySQL. Kept generic: these are internal systems.",
       challenges: [
@@ -320,7 +320,7 @@ export const projects: ProjectInput[] = [
       lessons: [
         "Provided user support, monitored systems, fixed technical issues and maintained full documentation.",
       ],
-      next: ["Engagement completed in September 2016."],
+      next: ["The engagement ended in September 2016."],
     },
   },
   {
@@ -345,7 +345,7 @@ export const projects: ProjectInput[] = [
         "Gathered and prioritized requirements with stakeholders; ran gap and impact analyses to propose workable solutions.",
       ],
       lessons: ["This is where the automation habit started."],
-      next: ["Assignment completed in September 2015."],
+      next: ["The assignment ended in September 2015."],
     },
   },
 ];
