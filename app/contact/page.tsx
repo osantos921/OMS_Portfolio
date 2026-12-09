@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { CopyEmail } from "@/components/shared/copy-email";
 import { site } from "@/content/site";
@@ -10,46 +11,65 @@ export const metadata = buildMetadata({
 });
 
 export default function ContactPage() {
+  const others = [
+    {
+      term: "LinkedIn",
+      href: site.links.linkedin,
+      label: site.links.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""),
+      rel: "me noopener",
+      external: true,
+    },
+    {
+      term: "GitHub",
+      href: site.links.github,
+      label: site.links.github.replace(/^https:\/\//, ""),
+      rel: "me noopener",
+      external: true,
+    },
+    { term: "CV", href: site.cvPath, label: "Download CV (PDF)", external: false },
+  ];
+
   return (
-    <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Contact" title="Get in touch">
-        <p>{site.availability}</p>
-      </PageHeader>
-      <dl className="mt-12 flex max-w-reading flex-col gap-8">
-        <div>
-          <dt className="font-mono text-meta text-muted">Email</dt>
-          <dd className="mt-2 flex flex-col gap-3">
-            <a className="text-lg break-all link" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-            <CopyEmail email={site.email} />
-          </dd>
+    <>
+      <PageHeader size="title" title="Get in touch" lead={<p>{site.availability}</p>} />
+
+      <div className="shell mt-14 md:mt-20">
+        <div className="grid-page gap-y-12 border-t border-fg pt-8 md:pt-12">
+          <div className="lg:col-span-12">
+            <p className="text-meta text-muted">Email</p>
+            <p className="mt-3 font-serif text-[clamp(1.625rem,0.9rem+3.6vw,4rem)] leading-[1.05] tracking-[-0.02em] [overflow-wrap:anywhere]">
+              <a
+                href={`mailto:${site.email}`}
+                className="underline decoration-fg/25 decoration-1 underline-offset-[0.14em] transition-colors duration-150 hover:text-accent hover:decoration-accent"
+              >
+                {site.email}
+              </a>
+            </p>
+            <div className="mt-5">
+              <CopyEmail email={site.email} />
+            </div>
+          </div>
+
+          <dl className="border-t border-border lg:col-span-8">
+            {others.map((o) => (
+              <div
+                key={o.term}
+                className="grid gap-x-8 gap-y-1 border-b border-border py-4 sm:grid-cols-[8rem_minmax(0,1fr)]"
+              >
+                <dt className="text-muted">{o.term}</dt>
+                <dd className="min-w-0 [overflow-wrap:anywhere]">
+                  <a className="inline-flex items-center gap-0.5 link" href={o.href} rel={o.rel}>
+                    {o.label}
+                    {o.external ? (
+                      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                    ) : null}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div>
-          <dt className="font-mono text-meta text-muted">LinkedIn</dt>
-          <dd className="mt-2">
-            <a className="break-all link" href={site.links.linkedin} rel="me noopener">
-              {site.links.linkedin.replace(/^https:\/\//, "")}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-mono text-meta text-muted">GitHub</dt>
-          <dd className="mt-2">
-            <a className="break-all link" href={site.links.github} rel="me noopener">
-              {site.links.github.replace(/^https:\/\//, "")}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-mono text-meta text-muted">CV</dt>
-          <dd className="mt-2">
-            <a className="link" href={site.cvPath}>
-              Download CV (PDF)
-            </a>
-          </dd>
-        </div>
-      </dl>
-    </div>
+      </div>
+    </>
   );
 }

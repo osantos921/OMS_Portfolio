@@ -2,7 +2,7 @@ import { RichText } from "@/components/shared/rich-text";
 import type { TocItem } from "@/lib/content";
 import type { Project } from "@/lib/schema";
 
-/** The 7-part project template (plan §3.3). Ids feed the in-page TOC. */
+/** The 7-part project template. Ids feed the in-page TOC. */
 export const projectSectionToc: TocItem[] = [
   { id: "background", label: "Background" },
   { id: "problem", label: "Problem" },
@@ -17,7 +17,7 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-muted">
       {items.map((item) => (
-        <li key={item}>
+        <li key={item} className="pl-1">
           <RichText text={item} />
         </li>
       ))}
@@ -53,13 +53,13 @@ export function ProjectSections({ sections }: { sections: Project["sections"] })
   };
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-14">
       {projectSectionToc.map(({ id, label }) => (
-        <section key={id} aria-labelledby={id} className="scroll-mt-24">
-          <h2 id={id} className="text-h2">
+        <section key={id} aria-labelledby={id} className="scroll-mt-10">
+          <h2 id={id} className="font-serif text-h2">
             {label}
           </h2>
-          <div className="mt-4">{blocks[id]}</div>
+          <div className="mt-5">{blocks[id]}</div>
         </section>
       ))}
     </div>

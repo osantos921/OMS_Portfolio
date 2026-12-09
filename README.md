@@ -1,13 +1,13 @@
 # Oscar Santos — developer portfolio
 
-A fully static portfolio site: home with a "decision log" hero, project pages built on a
+A fully static portfolio site: an editorial home page (serif statement, facts list, selected work), project pages built on a
 7-part template, long-form MDX case studies, skills linked to the projects that prove them,
 an experience timeline with a CV download, and a contact page.
 
 The full content and design spec is [`docs/PORTFOLIO_PLAN.md`](docs/PORTFOLIO_PLAN.md).
 
 **Stack:** Next.js 15 (App Router, every route static/SSG) · React 19 · TypeScript (strict) ·
-Tailwind CSS v4 · shadcn/ui (Radix) · Motion · next-themes · Geist · Zod 4 · MDX
+Tailwind CSS v4 · shadcn/ui (Radix) · next-themes · Newsreader + IBM Plex (next/font) · Zod 4 · MDX
 (`@next/mdx`) · Vercel Analytics + Speed Insights · Playwright + axe.
 
 ## Run it

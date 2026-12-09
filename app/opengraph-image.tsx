@@ -1,12 +1,13 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import { ogColors, ogSize } from "@/lib/og";
+import { ogColors, ogFonts, ogSize } from "@/lib/og";
 
 export const alt = `${site.name} · ${site.title}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
-export default function Image() {
+/** Paper, ink serif headline, one ledger-green rule (matches the site). */
+export default async function Image() {
   const c = ogColors;
   return new ImageResponse(
     <div
@@ -16,31 +17,49 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: 72,
+        padding: "64px 80px",
         background: c.bg,
         color: c.fg,
+        fontFamily: "Newsreader",
       }}
     >
-      <div style={{ display: "flex", fontSize: 30, color: c.muted }}>{site.name}</div>
-      <div style={{ fontSize: 60, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1.1 }}>
-        I build the systems that hold a business&apos;s records together.
-      </div>
       <div
-        style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 26, color: c.muted }}
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          borderBottom: `1px solid ${c.fg}`,
+          paddingBottom: 20,
+        }}
       >
-        {[
-          "ADR-0003  Tenant scope comes from the session, never the URL",
-          "VAHub     The model judges. Code computes the score.",
-        ].map((row) => (
-          <div
-            key={row}
-            style={{ display: "flex", borderLeft: `4px solid ${c.accent}`, paddingLeft: 16 }}
-          >
-            {row}
-          </div>
-        ))}
+        <span style={{ fontSize: 34 }}>{site.name}</span>
+        <span style={{ fontFamily: "Plex Mono", fontSize: 20, color: c.muted }}>
+          Senior .NET · Full-stack TypeScript
+        </span>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ fontSize: 76, lineHeight: 1.02, letterSpacing: -2 }}>
+          I build the systems that hold a business&apos;s records together.
+        </div>
+        <div
+          style={{
+            fontSize: 40,
+            lineHeight: 1.2,
+            marginTop: 20,
+            color: c.muted,
+            fontStyle: "italic",
+          }}
+        >
+          Ledgers, deliveries, enrollments, hiring pipelines.
+        </div>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ width: 56, height: 4, background: c.accent }} />
+        <span style={{ fontFamily: "Plex Mono", fontSize: 20, color: c.muted }}>
+          11+ years · 35+ internal apps and APIs · Metro Manila
+        </span>
       </div>
     </div>,
-    size,
+    { ...size, fonts: await ogFonts() },
   );
 }

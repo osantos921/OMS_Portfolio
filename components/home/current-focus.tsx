@@ -1,29 +1,28 @@
+import { Section } from "@/components/shared/section";
+
 const focus = [
   "Taking ARK Tracking from pre-release to a first paying fleet",
   "Growing VAHub from one company to multi-tenant",
   "Moving into a Tech Lead role",
 ];
 
-/** "Current focus" block (plan §3.1). Update each quarter. */
+/** "Current focus" as a numbered, ruled list. Update each quarter. */
 export function CurrentFocus() {
   return (
-    <section
-      aria-labelledby="focus-heading"
-      className="rounded-card border border-border bg-surface p-6"
-    >
-      <h2 id="focus-heading" className="font-mono text-meta text-muted">
-        Current focus
-      </h2>
-      <ul className="mt-3 flex flex-col gap-2">
-        {focus.map((item) => (
-          <li key={item} className="flex gap-3">
-            <span aria-hidden="true" className="font-mono text-muted">
-              →
+    <Section id="focus" title="Current focus">
+      <ol className="border-t border-border">
+        {focus.map((item, i) => (
+          <li
+            key={item}
+            className="flex gap-6 border-b border-border py-4 font-serif text-[1.375rem] leading-snug"
+          >
+            <span aria-hidden="true" className="w-6 shrink-0 pt-1.5 font-mono text-meta text-muted">
+              {i + 1}.
             </span>
             <span>{item}</span>
           </li>
         ))}
-      </ul>
-    </section>
+      </ol>
+    </Section>
   );
 }

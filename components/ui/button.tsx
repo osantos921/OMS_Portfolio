@@ -3,18 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
-// shadcn/ui Button, restyled through the §12 tokens. Focus uses the global
-// :focus-visible outline (accent), so no outline-none here.
+// shadcn/ui Button, restyled for the editorial system: square corners, no
+// fills on the quiet variants, colour change only (150 ms) on hover. Focus
+// uses the global :focus-visible outline (accent), so no outline-none here.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent text-sm font-medium whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-transparent text-sm font-medium whitespace-nowrap transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-fg text-bg hover:bg-fg/85",
-        // The single amber call-to-action per view.
-        accent: "bg-accent text-accent-fg hover:bg-accent/85",
-        outline: "border-border bg-bg text-fg hover:bg-surface",
-        ghost: "text-fg hover:bg-surface",
+        default: "bg-fg text-bg hover:bg-accent hover:text-accent-fg",
+        outline: "border-fg/25 bg-transparent text-fg hover:border-accent hover:text-accent",
+        // Icon buttons in the header: unobtrusive, ink on hover.
+        ghost: "text-muted hover:text-fg",
         link: "h-auto px-0 link",
       },
       size: {

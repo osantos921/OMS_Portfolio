@@ -1,7 +1,7 @@
-import { FileDown } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
+import { Section } from "@/components/shared/section";
 import { Timeline } from "@/components/shared/timeline";
-import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { education } from "@/content/experience";
 import { getExperience, getProjects } from "@/lib/content";
@@ -17,30 +17,33 @@ export const metadata = buildMetadata({
 export default function ExperiencePage() {
   const titles = Object.fromEntries(getProjects().map((p) => [p.slug, p.title]));
   return (
-    <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Experience" title="11+ years of systems people run on">
-        <p>Opus Fund Services, banking and telecom, plus independent products since 2025.</p>
-      </PageHeader>
-      <div className="mt-8">
-        <Button asChild variant="outline">
-          <a href={site.cvPath}>
-            <FileDown aria-hidden="true" />
-            Download CV (PDF)
-          </a>
-        </Button>
+    <>
+      <PageHeader
+        size="title"
+        title="11+ years of systems people run on"
+        lead={
+          <>
+            <p>Opus Fund Services, banking and telecom, plus independent products since 2025.</p>
+            <p className="mt-5 text-body">
+              <a href={site.cvPath} className="inline-flex items-center gap-0.5">
+                Download CV (PDF)
+                <ArrowDownRight className="size-4" aria-hidden="true" />
+              </a>
+            </p>
+          </>
+        }
+      />
+      <div className="shell mt-14 md:mt-20">
+        <Timeline entries={getExperience()} projectTitles={titles} headingLevel="h2" />
       </div>
-      <div className="mt-12 max-w-reading">
-        <Timeline entries={getExperience()} projectTitles={titles} />
-      </div>
-      <section aria-labelledby="education-heading" className="mt-16 max-w-reading">
-        <h2 id="education-heading" className="text-h2">
-          Education
-        </h2>
-        <p className="mt-4">
-          {education.degree}, {education.school}
-          <span className="ml-2 font-mono text-meta text-muted">{education.period}</span>
+      <Section id="education" title="Education">
+        <p className="font-serif text-h3">{education.degree}</p>
+        <p className="mt-1 text-muted">
+          {education.school}
+          <span aria-hidden="true"> · </span>
+          <span className="font-mono text-meta">{education.period}</span>
         </p>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

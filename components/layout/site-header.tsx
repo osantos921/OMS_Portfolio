@@ -1,49 +1,37 @@
-import { FileDown } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import Link from "next/link";
+import { MainNav } from "@/components/layout/main-nav";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { site } from "@/content/site";
 import { mobileNav, primaryNav } from "@/lib/nav";
 
-/** Name · Work · Case Studies · About · Experience · Contact · CV · theme (plan §11). */
+/**
+ * Wordmark left; text nav, CV link and a quiet theme toggle right. Not sticky:
+ * the page reads like a document, and the footer repeats the key links.
+ */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
-      <div className="mx-auto flex h-14 max-w-wide items-center gap-2 px-4 sm:px-6">
-        <Link href="/" className="mr-auto rounded-sm font-semibold tracking-tight text-fg">
+    <header className="border-b border-border">
+      <div className="shell flex h-16 items-center gap-x-4 md:h-20">
+        <Link
+          href="/"
+          className="mr-auto font-serif text-[1.3125rem] leading-none tracking-[-0.01em] text-fg transition-colors duration-150 hover:text-accent"
+        >
           {site.name}
         </Link>
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="rounded-md px-3 py-2 text-sm text-fg transition-colors hover:bg-surface"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <Button asChild size="sm" className="ml-1">
-          <Link href="/contact">Contact</Link>
-        </Button>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button asChild variant="ghost" size="icon">
-              <a href={site.cvPath} aria-label="Download CV (PDF)">
-                <FileDown aria-hidden="true" />
-              </a>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>Download CV (PDF)</TooltipContent>
-        </Tooltip>
-        <ThemeToggle />
-        <MobileNav items={mobileNav} cvPath={site.cvPath} />
+        <MainNav items={primaryNav} alwaysVisible={["/contact"]} />
+        <a
+          href={site.cvPath}
+          className="hidden items-center gap-0.5 py-2 text-[0.9375rem] text-muted transition-colors duration-150 hover:text-fg md:inline-flex"
+        >
+          CV<span className="sr-only"> (PDF)</span>
+          <ArrowDownRight className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+        </a>
+        <div className="-mr-2 flex items-center">
+          <ThemeToggle />
+          <MobileNav items={mobileNav} cvPath={site.cvPath} />
+        </div>
       </div>
     </header>
   );

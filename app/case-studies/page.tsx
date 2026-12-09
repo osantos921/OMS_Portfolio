@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { getCaseStudies, getProject } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { formatDate } from "@/lib/text";
 
 export const metadata = buildMetadata({
   title: "Case Studies",
@@ -13,31 +14,46 @@ export const metadata = buildMetadata({
 export default function CaseStudiesPage() {
   const studies = getCaseStudies();
   return (
-    <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Case studies" title="How the hard parts were decided">
-        <p>Long-form pieces on the problems that shaped each system, and what they cost.</p>
-      </PageHeader>
-      <ul className="mt-12 flex max-w-reading flex-col gap-6">
-        {studies.map((c) => (
-          <li
-            key={c.slug}
-            className="relative rounded-card border border-border p-6 transition-[border-color,transform] duration-150 focus-within:border-accent hover:border-accent motion-safe:hover:-translate-y-px"
-          >
-            <p className="font-mono text-meta text-muted">
-              {getProject(c.project)?.title} · {c.readingMinutes} min read
-            </p>
-            <h2 className="mt-2 text-h3">
-              <Link
-                href={`/case-studies/${c.slug}`}
-                className="outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
-              >
-                {c.title}
-              </Link>
-            </h2>
-            <p className="mt-2 text-muted">{c.description}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <PageHeader
+        size="title"
+        title="How the hard parts were decided"
+        lead={<p>Long-form pieces on the problems that shaped each system, and what they cost.</p>}
+      />
+      <div className="shell mt-14 md:mt-20">
+        <ol className="border-t border-fg">
+          {studies.map((c, i) => (
+            <li key={c.slug}>
+              <article className="group relative grid-page gap-y-3 border-b border-border py-8 transition-colors duration-150 hover:bg-surface md:py-10">
+                <p
+                  aria-hidden="true"
+                  className="font-mono text-meta text-muted lg:col-span-1 lg:pt-2"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <div className="lg:col-span-7">
+                  <h2 className="font-serif text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-tight tracking-[-0.015em] text-balance">
+                    <Link
+                      href={`/case-studies/${c.slug}`}
+                      className="transition-colors duration-150 outline-none group-hover:text-accent after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+                    >
+                      {c.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-3 max-w-reading text-muted">{c.description}</p>
+                </div>
+                <p className="text-meta text-muted lg:col-span-3 lg:col-start-10 lg:pt-2 lg:text-right">
+                  {getProject(c.project)?.title}
+                  <span aria-hidden="true"> · </span>
+                  <time dateTime={c.published}>{formatDate(c.published)}</time>
+                  <span aria-hidden="true"> · </span>
+                  {c.readingMinutes} min read
+                </p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </>
   );
 }
