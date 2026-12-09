@@ -4,7 +4,7 @@ import type { TocItem } from "@/lib/content";
 export function Toc({ items }: { items: TocItem[] }) {
   return (
     <nav aria-label="On this page" className="lg:sticky lg:top-24">
-      <p className="font-mono text-meta text-muted">On this page</p>
+      <p className="text-sm font-semibold text-fg">On this page</p>
       <ol className="mt-3 flex flex-col gap-2 border-l border-border pl-4 text-sm">
         {items.map((item) => (
           <li key={item.id}>

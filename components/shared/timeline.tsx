@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ExperienceEntry, Project } from "@/lib/schema";
 
-/** Vertical line, year in mono (plan §12). */
+/** Vertical line with a small dot per role; period in muted sans. */
 export function Timeline({
   entries,
   projectTitles,
@@ -19,7 +19,7 @@ export function Timeline({
             aria-hidden="true"
             className="absolute top-2 -left-[5px] size-2.5 rounded-full border-2 border-bg bg-fg"
           />
-          <p className="font-mono text-meta text-muted">{e.period}</p>
+          <p className="text-sm text-muted">{e.period}</p>
           <h3 className="mt-1 text-h3">
             {e.role}
             <span className="font-normal text-muted"> · {e.org}</span>

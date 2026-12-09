@@ -24,7 +24,7 @@ export function Callout({
       aria-label={v.label}
       className={cn("my-8 rounded-card border border-l-4 border-border bg-surface p-5", v.bar)}
     >
-      <p className="flex items-center gap-2 font-mono text-meta text-muted">
+      <p className="flex items-center gap-2 text-sm font-medium text-muted">
         <Icon className="size-4" aria-hidden="true" />
         {v.label}
       </p>

@@ -11,17 +11,12 @@ export function CurrentFocus() {
       aria-labelledby="focus-heading"
       className="rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="focus-heading" className="font-mono text-meta text-muted">
+      <h2 id="focus-heading" className="text-h3">
         Current focus
       </h2>
-      <ul className="mt-3 flex flex-col gap-2">
+      <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 marker:text-muted">
         {focus.map((item) => (
-          <li key={item} className="flex gap-3">
-            <span aria-hidden="true" className="font-mono text-muted">
-              →
-            </span>
-            <span>{item}</span>
-          </li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </section>

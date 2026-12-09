@@ -27,7 +27,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
       <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <PageHeader eyebrow="About" title="Software where the numbers have to be right" />
+        <PageHeader title="Software where the numbers have to be right" />
         <ProfilePhoto size={160} priority />
       </div>
 
@@ -92,14 +92,9 @@ export default function AboutPage() {
         <h2 id="how-heading" className="text-h2">
           How I work
         </h2>
-        <ul className="mt-6 flex flex-col gap-3">
+        <ul className="mt-6 flex list-disc flex-col gap-3 pl-5 marker:text-muted">
           {howIWork.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span aria-hidden="true" className="font-mono text-muted">
-                →
-              </span>
-              <span>{item}</span>
-            </li>
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </section>

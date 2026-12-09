@@ -1,48 +1,65 @@
+import Image from "next/image";
 import Link from "next/link";
-import { StatusPill } from "@/components/project/status-pill";
-import { Badge } from "@/components/ui/badge";
+import { ProjectStatus } from "@/components/project/project-status";
 import type { Project } from "@/lib/schema";
 
+type ProjectCardProps = {
+  project: Project;
+  /** h3 under a section h2 (home), h2 when the list sits directly under the page h1 (/work). */
+  headingLevel?: "h2" | "h3";
+  /** `sizes` for the thumbnail; the default matches the 1 / 2 / 3 column grid. */
+  imageSizes?: string;
+};
+
+const DEFAULT_SIZES = "(min-width: 1024px) 352px, (min-width: 768px) 50vw, 100vw";
+
 /**
- * Title, one-line problem, mono stack chips, one metric, status pill.
- * Hover: border goes to accent and a 1 px lift. No scale, no glow (plan §12).
- * The whole card is clickable through a stretched link on the title.
+ * Thumbnail (first screenshot, or a neutral metric panel when there is none),
+ * then title, one-line summary and status. The whole card is clickable via a
+ * stretched link on the title, so the accessible name stays the project title.
+ * Hover only changes the border colour (CSS transition, off under reduced motion).
  */
 export function ProjectCard({
   project,
   headingLevel = "h3",
-}: {
-  project: Project;
-  headingLevel?: "h2" | "h3";
-}) {
+  imageSizes = DEFAULT_SIZES,
+}: ProjectCardProps) {
   const Heading = headingLevel;
   return (
-    <article className="group relative flex h-full flex-col gap-4 rounded-card border border-border bg-bg p-6 transition-[border-color,transform] duration-150 focus-within:border-accent hover:border-accent motion-safe:hover:-translate-y-px">
-      <div className="flex items-start justify-between gap-3">
-        <Heading className="text-h3">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-card border border-border bg-bg p-3 transition-colors duration-150 focus-within:border-fg/40 hover:border-fg/30 dark:bg-surface">
+      <ProjectThumbnail project={project} sizes={imageSizes} />
+      <div className="flex flex-1 flex-col gap-2 px-2 pt-4 pb-2">
+        <Heading className="text-lg leading-snug font-semibold">
           <Link
             href={`/work/${project.slug}`}
-            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+            className="outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
           >
             {project.title}
           </Link>
         </Heading>
-        <StatusPill status={project.status} />
+        <p className="text-[0.9375rem] leading-relaxed text-muted">{project.summary}</p>
+        <ProjectStatus status={project.status} className="mt-auto pt-2" />
       </div>
-      <p className="text-muted">{project.summary}</p>
-      <p className="mt-auto flex items-baseline gap-2">
-        <span className="font-mono text-2xl font-semibold tracking-tight">
-          {project.metric.value}
-        </span>
-        <span className="font-mono text-meta text-muted">{project.metric.label}</span>
-      </p>
-      <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
-        {project.stack.map((s) => (
-          <li key={s}>
-            <Badge variant="mono">{s}</Badge>
-          </li>
-        ))}
-      </ul>
     </article>
+  );
+}
+
+/** 16:10 thumbnail. Decorative in the card (the project page carries the described image). */
+function ProjectThumbnail({ project, sizes }: { project: Project; sizes: string }) {
+  const shot = project.screenshots[0];
+  if (shot) {
+    return (
+      <div className="relative aspect-[16/10] overflow-hidden rounded-control border border-border bg-surface">
+        <Image src={shot.src} alt="" fill sizes={sizes} className="object-cover object-top" />
+      </div>
+    );
+  }
+  return (
+    <div className="flex aspect-[16/10] flex-col items-start justify-end gap-1 rounded-control border border-border bg-surface p-5 dark:bg-bg">
+      <span className="text-3xl leading-none font-semibold tracking-tight text-fg">
+        {project.metric.value}
+      </span>
+      <span className="text-sm text-muted">{project.metric.label}</span>
+    </div>
   );
 }

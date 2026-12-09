@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 /*
@@ -19,7 +18,8 @@
   --color-warn: oklch(0.72 0.14 85); /* "in progress" */
   --color-destructive: oklch(0.577 0.245 27.325);
 
-  --radius-card: 0.75rem;
+  --radius-card: 0.625rem; /* 10px: cards, panels, screenshots */
+  --radius-control: 0.375rem; /* 6px: buttons, filters, small tags */
 
   /* Layout: 720px reading column, 1120px grids (§11). */
   --container-reading: 45rem;
@@ -97,6 +97,8 @@
     background: color-mix(in oklch, var(--color-accent) 35%, transparent);
   }
 
+  /* No animations on the site; only short CSS hover/focus transitions,
+     and those are switched off under reduced motion. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -105,12 +107,6 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
-    }
-
-    /* DecisionLog rows are server-rendered hidden for the reveal; show them. */
-    [data-reveal] {
-      opacity: 1 !important;
-      transform: none !important;
     }
   }
 }
@@ -121,18 +117,4 @@
  */
 @utility link {
   @apply text-fg underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:decoration-fg;
-}
-
-/* Page-transition opacity, 150 ms (§12 motion rules). CSS only, no client JS. */
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@utility animate-page-in {
-  animation: page-in 150ms ease-out both;
 }

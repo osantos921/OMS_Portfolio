@@ -50,8 +50,8 @@ export default async function CaseStudyPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: jsonLdString(articleJsonLd(study)) }}
       />
       <header className="max-w-reading">
-        <p className="font-mono text-meta text-muted">
-          <Link href="/case-studies" className="hover:underline">
+        <p className="text-sm text-muted">
+          <Link href="/case-studies" className="link">
             Case studies
           </Link>{" "}
           · <time dateTime={study.published}>{published}</time> · {study.readingMinutes} min read

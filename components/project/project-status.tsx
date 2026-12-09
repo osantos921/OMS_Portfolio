@@ -8,17 +8,21 @@ const config: Record<Status, { label: string; dot: string }> = {
   paused: { label: "Paused", dot: "bg-muted" },
 };
 
-/** Colour plus a text label, never colour alone (plan §12). */
-export function StatusPill({ status, className }: { status: Status; className?: string }) {
+/**
+ * Project status as small text with a 6px coloured dot. Colour is never the
+ * only signal: the label is always visible, and screen readers hear
+ * "Status: <label>".
+ */
+export function ProjectStatus({ status, className }: { status: Status; className?: string }) {
   const { label, dot } = config[status];
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-2.5 py-0.5 font-mono text-[0.75rem] font-medium whitespace-nowrap text-fg",
+        "inline-flex items-center gap-2 text-sm whitespace-nowrap text-muted",
         className,
       )}
     >
-      <span aria-hidden="true" className={cn("size-1.5 rounded-full", dot)} />
+      <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", dot)} />
       <span>
         <span className="sr-only">Status: </span>
         {label}

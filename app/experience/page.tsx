@@ -18,7 +18,7 @@ export default function ExperiencePage() {
   const titles = Object.fromEntries(getProjects().map((p) => [p.slug, p.title]));
   return (
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Experience" title="11+ years of systems people run on">
+      <PageHeader title="11+ years of systems people run on">
         <p>Opus Fund Services, banking and telecom, plus independent products since 2025.</p>
       </PageHeader>
       <div className="mt-8">
@@ -38,7 +38,7 @@ export default function ExperiencePage() {
         </h2>
         <p className="mt-4">
           {education.degree}, {education.school}
-          <span className="ml-2 font-mono text-meta text-muted">{education.period}</span>
+          <span className="ml-2 text-sm text-muted">{education.period}</span>
         </p>
       </section>
     </div>

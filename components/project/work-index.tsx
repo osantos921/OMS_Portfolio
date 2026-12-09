@@ -16,7 +16,7 @@ export function WorkIndex({ category }: { category?: Category }) {
 
   return (
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Work" title="Projects">
+      <PageHeader title="Projects">
         <p>
           Production systems, shipped products and honest works-in-progress. Each one has a written
           reason behind it.
@@ -33,10 +33,10 @@ export function WorkIndex({ category }: { category?: Category }) {
                   href={f.value ? `/work?category=${f.value}` : "/work"}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex h-9 items-center rounded-full border px-4 text-sm transition-colors",
+                    "inline-flex h-9 items-center rounded-control border px-3.5 text-sm transition-colors",
                     active
                       ? "border-fg bg-fg text-bg"
-                      : "border-border bg-bg text-fg hover:border-fg",
+                      : "border-border bg-bg text-fg hover:border-fg/40",
                   )}
                 >
                   {f.label}
@@ -50,7 +50,7 @@ export function WorkIndex({ category }: { category?: Category }) {
       <p className="sr-only" aria-live="polite">
         {projects.length} projects shown
       </p>
-      <ul className="mt-8 grid gap-6 md:grid-cols-2" data-testid="project-list">
+      <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-testid="project-list">
         {projects.map((p) => (
           <li key={p.slug}>
             <ProjectCard project={p} headingLevel="h2" />

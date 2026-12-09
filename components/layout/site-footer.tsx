@@ -35,6 +35,11 @@ export function SiteFooter() {
               Skills
             </Link>
           </li>
+          <li>
+            <a className="link" href={site.cvPath}>
+              Download CV (PDF)
+            </a>
+          </li>
         </ul>
         <Separator />
         <div className="flex flex-col gap-1 text-muted sm:flex-row sm:justify-between">
@@ -45,7 +50,7 @@ export function SiteFooter() {
             </a>
             .
           </p>
-          <p className="font-mono text-meta">
+          <p>
             Last updated <time dateTime={site.lastUpdated}>{updated}</time>
           </p>
         </div>

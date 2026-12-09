@@ -14,16 +14,16 @@ export default function CaseStudiesPage() {
   const studies = getCaseStudies();
   return (
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Case studies" title="How the hard parts were decided">
+      <PageHeader title="How the hard parts were decided">
         <p>Long-form pieces on the problems that shaped each system, and what they cost.</p>
       </PageHeader>
       <ul className="mt-12 flex max-w-reading flex-col gap-6">
         {studies.map((c) => (
           <li
             key={c.slug}
-            className="relative rounded-card border border-border p-6 transition-[border-color,transform] duration-150 focus-within:border-accent hover:border-accent motion-safe:hover:-translate-y-px"
+            className="relative rounded-card border border-border bg-bg p-6 transition-colors duration-150 focus-within:border-fg/40 hover:border-fg/30 dark:bg-surface"
           >
-            <p className="font-mono text-meta text-muted">
+            <p className="text-sm text-muted">
               {getProject(c.project)?.title} · {c.readingMinutes} min read
             </p>
             <h2 className="mt-2 text-h3">

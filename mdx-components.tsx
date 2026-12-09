@@ -20,10 +20,7 @@ const components: MDXComponents = {
     <ul className="mt-4 flex list-disc flex-col gap-3 pl-5 marker:text-muted" {...props} />
   ),
   ol: (props: ComponentProps<"ol">) => (
-    <ol
-      className="mt-4 flex list-decimal flex-col gap-2 pl-5 marker:font-mono marker:text-muted"
-      {...props}
-    />
+    <ol className="mt-4 flex list-decimal flex-col gap-2 pl-5 marker:text-muted" {...props} />
   ),
   a: (props: ComponentProps<"a">) => <a className="link" {...props} />,
   code: (props: ComponentProps<"code">) => (

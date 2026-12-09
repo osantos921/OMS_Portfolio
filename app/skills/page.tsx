@@ -14,7 +14,7 @@ export default function SkillsPage() {
   const titles = Object.fromEntries(getProjects().map((p) => [p.slug, p.title]));
   return (
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
-      <PageHeader eyebrow="Skills" title="Skills, each with its proof">
+      <PageHeader title="Skills, each with its proof">
         <p>Only what a project backs up. Every skill links to the work that shows it.</p>
       </PageHeader>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
