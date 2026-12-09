@@ -20,7 +20,7 @@ export const experience: z.input<typeof ExperienceEntry>[] = [
     projects: ["ark-tracking", "vahub", "stsn-connect", "clothingpos"],
   },
   {
-    role: "Senior Software Engineer II · Hedge Fund Administration",
+    role: "Senior Software Engineer II · Opus Fund Services",
     org: "Opus MNL Inc.",
     period: "Sep 2016 – Present",
     startYear: "2016",
