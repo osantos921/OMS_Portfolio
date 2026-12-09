@@ -1,0 +1,50 @@
+## The problem
+
+Small Philippine delivery companies track drivers through group chats and phone calls. When a customer asks "where's my package?", the dispatcher calls the driver. Any product that fixes this holds live location data for many companies on one database. One missing `WHERE organization_id = ?` would leak one company's drivers to another. That isn't a bug you get to make twice.
+
+## Why it mattered
+
+Location data for workers carries legal and ethical weight, and a single breach would end the product.
+
+## Approach
+
+Assume the application code _will_ eventually forget a filter, and make that harmless:
+
+1. **No tenant ID in URLs.** Org scope comes from the session only. Strict Zod schemas reject a request body carrying `organizationId` with a 400.
+2. **Routes must declare access.** An `onRoute` hook stops the server from booting if any route lacks `config.access`.
+3. **Postgres as the last line.** Each request runs in a transaction that does `SET LOCAL ROLE ark_tenant` and sets `app.org_id`. RLS policies with `WITH CHECK` cover reads and writes.
+4. **Composite foreign keys** `(organization_id, driver_id)` make a cross-tenant reference impossible even for the table owner.
+5. **The seller console can't see drivers.** Its role has no grant on `driver_profiles`. Counts come from a SECURITY DEFINER function.
+
+<ArchitectureFigure />
+
+<Callout type="decision" title="Why this and not app-level filtering alone?">
+  App-level filtering is one layer, and a code review is the only thing guarding it. RLS adds a
+  second layer that the code can't skip. The cost is real: harder migrations, connection-role
+  juggling, slower local iteration. For location data it's worth it.
+</Callout>
+
+## Challenges
+
+- **Phones with bad signal.** Drivers lose coverage in provincial areas. Fixes are written to SQLite first, with a client-generated ID so retries can't double-insert. Upload runs in batches of ≤100 that never mix shifts. Each server status has a defined outcome: 401 wipes the device, 403 keeps the queue because a suspended tenant may be restored within 7 days.
+- **Never covert.** Tracking starts only from the driver's own tap. No remote start, no silent resume after reboot. The privacy disclosure is versioned and must be re-acknowledged when it changes.
+- **Zero budget.** No paid maps or geocoding. MapLibre + OpenFreeMap, and admins drop pins by hand. That turned out to be _more_ accurate for informal addresses ("beside the blue sari-sari store").
+- **File uploads as an attack surface.** Proof-of-delivery photos are typed by magic bytes, decoded with pixel limits, and re-encoded without metadata, which strips GPS EXIF and neutralizes polyglots.
+
+## Proof
+
+`rls.test.ts`, `tenant-isolation.test.ts`, `rbac-matrix.test.ts`, `platform-access.test.ts`, and 133 test files overall. A restore drill script. A threat model.
+
+## Lessons
+
+Writing ADRs while building, not after, made later phases faster: Phase 6 logistics reused decisions from Phase 1 with no debate.
+
+## Next
+
+<Callout type="status" title="Honest status">
+  ARK Tracking is pre-release. Background tracking has not yet been verified on real devices.
+</Callout>
+
+- Verify background tracking on real devices (not yet done).
+- Make the go-live decisions: hosting, SMTP, payments.
+- Upgrade to Drizzle 1.0.
