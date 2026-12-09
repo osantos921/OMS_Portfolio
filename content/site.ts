@@ -13,10 +13,8 @@ export const site = {
   links: {
     // TODO: replace with your LinkedIn profile URL.
     linkedin: "https://www.linkedin.com/in/your-handle",
-    // TODO: replace with your GitHub profile URL.
-    github: "https://github.com/your-handle",
-    // TODO: replace with this portfolio's public repository URL.
-    source: "https://github.com/your-handle/portfolio",
+    github: "https://github.com/osantos921",
+    source: "https://github.com/osantos921/OMS_Portfolio",
   },
   // Drop the PDF at public/cv/oscar-santos-cv.pdf (see public/cv/README.txt).
   // Enhanced and cropped from the owner's photo; metadata stripped.
