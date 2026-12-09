@@ -44,7 +44,7 @@ Everything editable is in `content/`. Pages never hard-code facts.
 | `content/case-studies/<slug>.mdx` | Case-study body. `##` headings become the sticky TOC           |
 | `content/experience.ts`           | Experience timeline (newest first)                             |
 | `content/skills.ts`               | Skill groups; each skill lists the project slugs that prove it |
-| `public/cv/oscar-santos-cv.pdf`   | The CV (not committed yet, see TODOs)                          |
+| `public/cv/oscar-santos-cv.pdf`   | Web copy of the CV, phone number removed                       |
 
 All content is parsed with the Zod schemas in `lib/schema.ts` when the build starts
 (`lib/content.ts`). A summary over 140 characters, an unknown category, a skill pointing at a
