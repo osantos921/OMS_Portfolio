@@ -12,3 +12,6 @@ next-env.d.ts
 
 # Private planning notes (strategy, open questions); kept out of the public repo
 /docs/PORTFOLIO_PLAN.md
+
+.vercel
+.env*
