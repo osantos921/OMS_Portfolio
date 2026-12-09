@@ -7,7 +7,7 @@ export const site = {
   jobTitle: "Senior Software Engineer II",
   title: "Senior .NET engineer and full-stack TypeScript developer",
   description:
-    "Senior .NET engineer, 11+ years in hedge-fund administration, banking and telecom. On the side, full-stack TypeScript products for Philippine businesses.",
+    "Senior .NET engineer with 11+ years across Opus Fund Services, banking and telecom. Independently, I design and ship full-stack products for Philippine businesses: logistics, schools, hiring and retail.",
   // TODO: replace with your real public contact address before launch.
   email: "you@example.com",
   links: {

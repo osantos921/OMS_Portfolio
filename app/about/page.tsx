@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "About",
   description:
-    "From automating PLDT reports in 2015 to owning 30 internal systems at a hedge-fund administrator: how a senior .NET developer in the Philippines works.",
+    "From automating PLDT reports in 2015 to owning 30 internal systems at Opus Fund Services: how a senior .NET developer in the Philippines works.",
   path: "/about",
 });
 

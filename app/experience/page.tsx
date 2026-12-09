@@ -19,7 +19,7 @@ export default function ExperiencePage() {
   return (
     <div className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
       <PageHeader eyebrow="Experience" title="11+ years of systems people run on">
-        <p>Hedge-fund administration, banking and telecom, plus independent products since 2025.</p>
+        <p>Opus Fund Services, banking and telecom, plus independent products since 2025.</p>
       </PageHeader>
       <div className="mt-8">
         <Button asChild variant="outline">
