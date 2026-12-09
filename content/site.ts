@@ -8,11 +8,9 @@ export const site = {
   title: "Senior .NET engineer and full-stack TypeScript developer",
   description:
     "Senior .NET engineer with 11+ years across Opus Fund Services, banking and telecom. Independently, I design and ship full-stack products for Philippine businesses: logistics, schools, hiring and retail.",
-  // TODO: replace with your real public contact address before launch.
-  email: "you@example.com",
+  email: "oscar.santos921@gmail.com",
   links: {
-    // TODO: replace with your LinkedIn profile URL.
-    linkedin: "https://www.linkedin.com/in/your-handle",
+    linkedin: "https://www.linkedin.com/in/oscar-santos-0aa29617b/",
     github: "https://github.com/osantos921",
     source: "https://github.com/osantos921/OMS_Portfolio",
   },

@@ -96,8 +96,8 @@ To add a case study: add metadata to `content/case-studies/index.ts`, write
 
 ## TODO placeholders before launch
 
-- [ ] `content/site.ts` → `email` is `you@example.com`. Replace with the public address.
-- [ ] `content/site.ts` → `links.linkedin` is a placeholder URL.
+- [x] `content/site.ts` → `email` set.
+- [x] `content/site.ts` → `links.linkedin` set.
 - [x] `content/site.ts` → `links.github` set to github.com/osantos921.
 - [x] `content/site.ts` → `links.source` set to github.com/osantos921/OMS_Portfolio.
 - [ ] `public/cv/oscar-santos-cv.pdf` → drop the CV PDF here (the links already point to it).
