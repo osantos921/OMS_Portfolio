@@ -12,13 +12,6 @@ export const metadata = buildMetadata({
   path: "/about",
 });
 
-const howIWork = [
-  "I write down why before how. ARK Tracking has 19 architecture decision records.",
-  "I test the paths that lose money or data first.",
-  "I ship with release notes. VAHub refuses to deploy without one.",
-  "I use AI assistants daily (Claude, GitHub GitHub Copilot). I decide what the system should do. They help me get there faster.",
-];
-
 export default function AboutPage() {
   const titles = Object.fromEntries(getProjects().map((p) => [p.slug, p.title]));
   // Oldest first for the 2015 → now story.
@@ -86,17 +79,6 @@ export default function AboutPage() {
             Full experience and CV
           </Link>
         </p>
-      </section>
-
-      <section aria-labelledby="how-heading" className="mt-24 max-w-reading">
-        <h2 id="how-heading" className="text-h2">
-          How I work
-        </h2>
-        <ul className="mt-6 flex list-disc flex-col gap-3 pl-5 marker:text-muted">
-          {howIWork.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </section>
     </div>
   );
