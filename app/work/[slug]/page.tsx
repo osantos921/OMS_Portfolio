@@ -1,4 +1,5 @@
 import { ArrowUpRight, Lock } from "lucide-react";
+import { ProjectScreenshots } from "@/components/project/project-screenshots";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Callout } from "@/components/case-study/callout";
@@ -117,6 +118,8 @@ export default async function ProjectPage({ params }: Props) {
           Internal employer work: details kept generic, no screenshots or source.
         </p>
       ) : null}
+
+      <ProjectScreenshots shots={project.screenshots} />
 
       <Separator className="my-12" />
 

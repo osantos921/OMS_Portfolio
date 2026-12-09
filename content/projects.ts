@@ -12,6 +12,24 @@ import type { ProjectInput } from "@/lib/schema";
 export const projects: ProjectInput[] = [
   {
     slug: "ark-tracking",
+    screenshots: [
+      {
+        src: "/images/work/ark-tracking/dashboard.webp",
+        alt: "ARK Tracking organization dashboard showing monthly logistics counts, driver and vehicle status, revenue, and recent delivery alerts for the demo company Acme Haulage.",
+        caption:
+          "Organization dashboard: deliveries, drivers, vehicles, revenue and alerts in one view.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/work/ark-tracking/delivery.webp",
+        alt: "ARK Tracking delivery detail page with tracking number, pickup and drop-off, a timestamped status timeline, driver and vehicle, and a travel expense estimate.",
+        caption:
+          "Delivery detail: status timeline from departure to completion, driver acceptance and the expense estimate.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
     title: "ARK Tracking",
     category: "saas",
     status: "pre-release",
@@ -52,6 +70,31 @@ export const projects: ProjectInput[] = [
   },
   {
     slug: "vahub",
+    screenshots: [
+      {
+        src: "/images/work/vahub/assessment.webp",
+        alt: "VAHub screening result for a sample candidate scoring 97, with each job requirement listed as met or partly met and the evidence found in the resume.",
+        caption:
+          "Screening result: each requirement is judged on its own with evidence, and the score is computed in code.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/work/vahub/dashboard.webp",
+        alt: "VAHub dashboard with open jobs, candidate counts, and recent applications with their scores and status.",
+        caption: "Dashboard: open jobs and recent applications with scores.",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/images/work/vahub/shortlist.webp",
+        alt: "VAHub job page with a resume upload area and a ranked shortlist of sample candidates with shortlist, interview and schedule actions.",
+        caption:
+          "Job page: upload resumes, then review the ranked shortlist. The recruiter decides.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
     title: "VAHub",
     category: "saas",
     status: "shipped",

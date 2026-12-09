@@ -27,6 +27,8 @@ function assertRefs() {
       errors.push(`${p.slug}: unknown caseStudy "${p.links.caseStudy}"`);
     if (p.confidential && (p.links.repo || p.links.live))
       errors.push(`${p.slug}: confidential projects cannot have repo/live links`);
+    if (p.confidential && p.screenshots.length > 0)
+      errors.push(`${p.slug}: confidential projects cannot have screenshots`);
   }
   for (const c of allCaseStudies)
     if (!projectSlugs.has(c.project))

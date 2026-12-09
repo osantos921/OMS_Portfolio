@@ -38,6 +38,18 @@ export const Project = z.object({
   // Addition to the §13 contract: the "Honest status" callout (§12 CaseStudyLayout)
   // for unfinished work. Rendered on the project page when present.
   honestStatus: z.string().optional(),
+  // Screenshots of the running app (local demo, fake or sample data only).
+  screenshots: z
+    .array(
+      z.object({
+        src: z.string().startsWith("/images/work/"),
+        alt: z.string().min(20),
+        caption: z.string(),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      }),
+    )
+    .default([]),
 });
 export type Project = z.infer<typeof Project>;
 /** What authors write in content/projects.ts (defaults still optional). */
