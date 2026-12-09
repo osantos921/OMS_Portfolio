@@ -100,7 +100,7 @@ To add a case study: add metadata to `content/case-studies/index.ts`, write
 - [x] `content/site.ts` → `links.linkedin` set.
 - [x] `content/site.ts` → `links.github` set to github.com/osantos921.
 - [x] `content/site.ts` → `links.source` set to github.com/osantos921/OMS_Portfolio.
-- [ ] `public/cv/oscar-santos-cv.pdf` → drop the CV PDF here (the links already point to it).
+- [x] `public/cv/oscar-santos-cv.pdf` → web copy of the CV (phone number removed).
 - [ ] `NEXT_PUBLIC_SITE_URL` → set the real domain in Vercel (falls back to
       `http://localhost:3000`).
 - [ ] Screenshots → add to `public/images/work/<slug>/` and render them with `next/image`

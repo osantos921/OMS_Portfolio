@@ -1,6 +1,4 @@
-Drop your CV here as:
+oscar-santos-cv.pdf is the public web copy of the CV.
 
-    oscar-santos-cv.pdf
-
-The header CV icon, the Experience page and the Contact page all link to
-/cv/oscar-santos-cv.pdf. Until the file exists, those links return 404.
+It is exported from Documents/CV/Oscar Musa Santos Jr - CV.docx with the
+phone number removed. Re-export it whenever the CV changes.
