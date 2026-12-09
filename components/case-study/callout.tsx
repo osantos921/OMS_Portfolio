@@ -1,12 +1,13 @@
+import { CircleAlert, Scale } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  decision: { label: "Decision", rule: "border-accent" },
-  status: { label: "Honest status", rule: "border-fg" },
+  decision: { icon: Scale, label: "Decision", bar: "border-l-accent" },
+  status: { icon: CircleAlert, label: "Honest status", bar: "border-l-warn" },
 } as const;
 
-/** "Decision" and "Honest status" notes: a left rule and a small label, no box. */
+/** "Decision" and "Honest status" callout boxes (plan §12 CaseStudyLayout). */
 export function Callout({
   type = "decision",
   title,
@@ -17,10 +18,17 @@ export function Callout({
   children: ReactNode;
 }) {
   const v = variants[type];
+  const Icon = v.icon;
   return (
-    <aside aria-label={v.label} className={cn("my-10 border-l-2 py-1 pl-5 md:pl-6", v.rule)}>
-      <p className="text-meta font-medium text-muted">{v.label}</p>
-      {title ? <p className="mt-2 font-serif text-h3">{title}</p> : null}
+    <aside
+      aria-label={v.label}
+      className={cn("my-8 rounded-card border border-l-4 border-border bg-surface p-5", v.bar)}
+    >
+      <p className="flex items-center gap-2 font-mono text-meta text-muted">
+        <Icon className="size-4" aria-hidden="true" />
+        {v.label}
+      </p>
+      {title ? <p className="mt-2 font-semibold text-fg">{title}</p> : null}
       <div className="mt-2 text-fg [&>p+p]:mt-3">{children}</div>
     </aside>
   );

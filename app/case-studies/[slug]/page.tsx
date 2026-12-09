@@ -2,10 +2,8 @@ import type { MDXContent } from "mdx/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Toc } from "@/components/case-study/toc";
-import { PageHeader } from "@/components/shared/page-header";
 import { getCaseStudies, getCaseStudy, getCaseStudyToc, getProject } from "@/lib/content";
 import { articleJsonLd, buildMetadata, jsonLdString } from "@/lib/seo";
-import { formatDate } from "@/lib/text";
 
 export const dynamicParams = false;
 
@@ -38,60 +36,46 @@ export default async function CaseStudyPage({ params }: Props) {
   };
   const toc = getCaseStudyToc(slug);
   const project = getProject(study.project);
-  const published = formatDate(study.published);
+  const published = new Date(`${study.published}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
   return (
-    <article>
+    <article className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(articleJsonLd(study)) }}
       />
-      <PageHeader
-        size="title"
-        above={
-          <nav aria-label="Breadcrumb">
-            <Link href="/case-studies" className="link-muted">
-              Case studies
-            </Link>
-            {project ? (
-              <>
-                <span aria-hidden="true"> / </span>
-                <Link href={`/work/${project.slug}`} className="link-muted">
-                  {project.title}
-                </Link>
-              </>
-            ) : null}
-          </nav>
-        }
-        title={study.title}
-        lead={
-          <>
-            <p className="font-serif text-[1.15em] leading-snug text-fg">{study.description}</p>
-            <p className="mt-6 text-meta">
-              <time dateTime={study.published}>{published}</time>
-              <span aria-hidden="true"> · </span>
-              {study.readingMinutes} min read
-            </p>
-          </>
-        }
-      />
+      <header className="max-w-reading">
+        <p className="font-mono text-meta text-muted">
+          <Link href="/case-studies" className="hover:underline">
+            Case studies
+          </Link>{" "}
+          · <time dateTime={study.published}>{published}</time> · {study.readingMinutes} min read
+        </p>
+        <h1 className="mt-4 text-[clamp(2rem,4vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">
+          {study.title}
+        </h1>
+        <p className="mt-6 text-lg text-muted">{study.description}</p>
+      </header>
 
-      <div className="shell mt-14 md:mt-20">
-        <div className="grid-page gap-y-12 border-t border-fg pt-10 md:pt-14">
-          <aside className="lg:col-span-3">
-            <Toc items={toc} />
-          </aside>
-          <div className="max-w-reading lg:col-span-8 lg:col-start-5">
-            <Body />
-            {project ? (
-              <p className="mt-16 border-t border-border pt-6 text-[0.9375rem]">
-                <span className="text-muted">Project page: </span>
-                <Link className="link" href={`/work/${project.slug}`}>
-                  {project.title}
-                </Link>
-              </p>
-            ) : null}
-          </div>
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <aside>
+          <Toc items={toc} />
+        </aside>
+        <div className="max-w-reading">
+          <Body />
+          {project ? (
+            <p className="mt-12 border-t border-border pt-6 text-sm">
+              <span className="text-muted">Project page: </span>
+              <Link className="link" href={`/work/${project.slug}`}>
+                {project.title}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </div>
     </article>

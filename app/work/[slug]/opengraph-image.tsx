@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import { categoryLabel, getProject, getProjects } from "@/lib/content";
-import { ogColors, ogFonts, ogSize } from "@/lib/og";
+import { getProject, getProjects } from "@/lib/content";
+import { ogColors, ogSize } from "@/lib/og";
 
 export const alt = "Project overview";
 export const size = ogSize;
@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return getProjects().map(({ slug }) => ({ slug }));
 }
 
-/** Serif title, the problem line, metric and stack, in the site's editorial style. */
+/** Title, metric and stack in the site's style (plan §14). */
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProject((await params).slug);
   const c = ogColors;
@@ -24,52 +24,41 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "64px 80px",
+        padding: 72,
         background: c.bg,
         color: c.fg,
-        fontFamily: "Newsreader",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "baseline",
-          borderBottom: `1px solid ${c.fg}`,
-          paddingBottom: 20,
-        }}
-      >
-        <span style={{ fontSize: 34 }}>{site.name}</span>
-        <span style={{ fontFamily: "Plex Mono", fontSize: 20, color: c.muted }}>
-          {p ? `Work · ${categoryLabel(p.category)} · ${p.year}` : "Work"}
-        </span>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: -3 }}>
+      <div style={{ display: "flex", fontSize: 28, color: c.muted }}>{site.name} · Work</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+        <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
           {p?.title ?? site.name}
         </div>
         {p ? (
-          <div
-            style={{
-              fontSize: 38,
-              lineHeight: 1.25,
-              marginTop: 24,
-              color: c.muted,
-              fontStyle: "italic",
-              maxWidth: 960,
-            }}
-          >
-            {p.summary}
+          <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
+            <span style={{ fontSize: 64, fontWeight: 700, color: c.accent }}>{p.metric.value}</span>
+            <span style={{ fontSize: 32, color: c.muted }}>{p.metric.label}</span>
           </div>
         ) : null}
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-        <div style={{ width: 56, height: 4, background: c.accent }} />
-        <span style={{ fontFamily: "Plex Mono", fontSize: 20, color: c.muted }}>
-          {p ? `${p.metric.value} ${p.metric.label}  ·  ${p.stack.join(" · ")}` : ""}
-        </span>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+        {(p?.stack ?? []).map((s) => (
+          <div
+            key={s}
+            style={{
+              display: "flex",
+              fontSize: 24,
+              padding: "8px 16px",
+              border: `2px solid ${c.border}`,
+              borderRadius: 10,
+              background: c.surface,
+            }}
+          >
+            {s}
+          </div>
+        ))}
       </div>
     </div>,
-    { ...size, fonts: await ogFonts() },
+    size,
   );
 }

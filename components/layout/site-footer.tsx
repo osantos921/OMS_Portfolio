@@ -1,60 +1,52 @@
 import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
 import { site } from "@/content/site";
-import { formatDate } from "@/lib/text";
 
-/** A large serif "Get in touch" line to the email, then small links and the last-updated date. */
+/** Email, LinkedIn, GitHub, "Built with Next.js", last-updated date (plan §11). */
 export function SiteFooter() {
-  const links = [
-    { href: site.links.linkedin, label: "LinkedIn", rel: "me noopener" },
-    { href: site.links.github, label: "GitHub", rel: "me noopener" },
-    { href: site.cvPath, label: "CV (PDF)" },
-    { href: site.links.source, label: "Source on GitHub", rel: "noopener" },
-  ];
+  const updated = new Date(`${site.lastUpdated}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
   return (
-    <footer className="mt-28 border-t border-border md:mt-40">
-      <div className="shell grid-page gap-y-10 pt-14 pb-10 md:pt-20">
-        <div className="lg:col-span-8">
-          <p className="font-serif text-title">
-            <a
-              href={`mailto:${site.email}`}
-              className="group transition-colors duration-150 hover:text-accent"
-            >
-              Get in touch
-              <span
-                aria-hidden="true"
-                className="ml-[0.25em] inline-block transition-transform duration-150 group-hover:translate-x-1"
-              >
-                →
-              </span>
+    <footer className="mt-24 border-t border-border">
+      <div className="mx-auto flex max-w-wide flex-col gap-6 px-4 py-10 text-sm sm:px-6">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <a className="link" href={`mailto:${site.email}`}>
+              {site.email}
             </a>
-          </p>
-          <p className="mt-3 font-mono text-meta [overflow-wrap:anywhere] text-muted">
-            {site.email}
-          </p>
-        </div>
-
-        <nav aria-label="Footer" className="lg:col-span-4 lg:self-end">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] lg:justify-end">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a className="link-quiet" href={l.href} rel={l.rel}>
-                  {l.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link className="link-quiet" href="/skills">
-                Skills
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="flex flex-col gap-1 border-t border-border pt-6 text-meta text-muted sm:flex-row sm:justify-between lg:col-span-12">
-          <p>Built with Next.js.</p>
+          </li>
+          <li>
+            <a className="link" href={site.links.linkedin} rel="me noopener">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a className="link" href={site.links.github} rel="me noopener">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <Link className="link" href="/skills">
+              Skills
+            </Link>
+          </li>
+        </ul>
+        <Separator />
+        <div className="flex flex-col gap-1 text-muted sm:flex-row sm:justify-between">
           <p>
-            Last updated <time dateTime={site.lastUpdated}>{formatDate(site.lastUpdated)}</time>
+            Built with Next.js,{" "}
+            <a className="link" href={site.links.source}>
+              source on GitHub
+            </a>
+            .
+          </p>
+          <p className="font-mono text-meta">
+            Last updated <time dateTime={site.lastUpdated}>{updated}</time>
           </p>
         </div>
       </div>

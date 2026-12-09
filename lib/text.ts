@@ -20,13 +20,3 @@ export function textOf(node: ReactNode): string {
   }
   return "";
 }
-
-/** "2026-12-09" -> "December 9, 2026" (UTC, so build and client agree). */
-export function formatDate(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}

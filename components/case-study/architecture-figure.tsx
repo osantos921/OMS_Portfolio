@@ -5,13 +5,8 @@
 export function ArchitectureFigure() {
   const box = "fill-none stroke-current";
   return (
-    <figure className="my-10">
-      <div
-        role="region"
-        aria-label="Architecture figure"
-        tabIndex={0}
-        className="overflow-x-auto border-y border-border py-6 text-fg"
-      >
+    <figure className="my-8">
+      <div className="overflow-x-auto rounded-card border border-border bg-surface p-4 text-fg">
         <svg
           viewBox="0 0 640 260"
           role="img"
@@ -22,10 +17,10 @@ export function ArchitectureFigure() {
             Three clients call one Fastify API, which scopes every request by session and runs it in
             Postgres under a tenant role with row-level security.
           </title>
-          <g fontFamily="var(--font-plex-mono), monospace" fontSize="13" fill="currentColor">
+          <g fontFamily="var(--font-geist-mono), monospace" fontSize="13" fill="currentColor">
             {["Organization app", "Customer portal", "Seller console"].map((label, i) => (
               <g key={label}>
-                <rect x={20 + i * 210} y={16} width={180} height={40} rx={2} className={box} />
+                <rect x={20 + i * 210} y={16} width={180} height={40} rx={8} className={box} />
                 <text x={110 + i * 210} y={41} textAnchor="middle">
                   {label}
                 </text>
@@ -39,7 +34,7 @@ export function ArchitectureFigure() {
                 />
               </g>
             ))}
-            <rect x={150} y={96} width={340} height={56} rx={2} className={box} />
+            <rect x={150} y={96} width={340} height={56} rx={8} className={box} />
             <text x={320} y={119} textAnchor="middle">
               Fastify API
             </text>
@@ -47,7 +42,7 @@ export function ArchitectureFigure() {
               org scope from session · config.access required
             </text>
             <line x1={320} y1={152} x2={320} y2={186} className="stroke-current" opacity="0.5" />
-            <rect x={110} y={186} width={420} height={56} rx={2} className={box} />
+            <rect x={110} y={186} width={420} height={56} rx={8} className={box} />
             <text x={320} y={209} textAnchor="middle">
               Postgres
             </text>
@@ -57,7 +52,7 @@ export function ArchitectureFigure() {
           </g>
         </svg>
       </div>
-      <figcaption className="mt-3 text-[0.9375rem] text-muted">
+      <figcaption className="mt-2 text-sm text-muted">
         Tenant scope is enforced twice: once in the API from the session, again in Postgres.
       </figcaption>
     </figure>

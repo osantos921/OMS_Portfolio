@@ -1,11 +1,13 @@
+import { ArrowUpRight, Lock } from "lucide-react";
+import { ProjectScreenshots } from "@/components/project/project-screenshots";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Callout } from "@/components/case-study/callout";
 import { Toc } from "@/components/case-study/toc";
-import { ProjectMeta } from "@/components/project/project-meta";
-import { ProjectScreenshots } from "@/components/project/project-screenshots";
 import { ProjectSections, projectSectionToc } from "@/components/project/project-sections";
-import { PageHeader } from "@/components/shared/page-header";
+import { StatusPill } from "@/components/project/status-pill";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { categoryLabel, getCaseStudy, getProject, getProjects } from "@/lib/content";
 import { buildMetadata, jsonLdString, softwareApplicationJsonLd } from "@/lib/seo";
 
@@ -34,45 +36,104 @@ export default async function ProjectPage({ params }: Props) {
   const caseStudy = project.links.caseStudy ? getCaseStudy(project.links.caseStudy) : undefined;
 
   return (
-    <article>
+    <article className="mx-auto max-w-wide px-4 py-16 sm:px-6 md:py-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(softwareApplicationJsonLd(project)) }}
       />
-      <PageHeader
-        above={
-          <nav aria-label="Breadcrumb">
-            <Link href="/work" className="link-muted">
-              Work
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <Link href={`/work?category=${project.category}`} className="link-muted">
-              {categoryLabel(project.category)}
-            </Link>
-          </nav>
-        }
-        title={project.title}
-        lead={<p className="font-serif text-[1.15em] leading-snug text-fg">{project.summary}</p>}
-      />
+      <p className="font-mono text-meta text-muted">
+        <Link href="/work" className="hover:underline">
+          Work
+        </Link>{" "}
+        / {categoryLabel(project.category)} · {project.year}
+      </p>
+      <h1 className="mt-4 text-display text-balance">{project.title}</h1>
+      <p className="mt-6 max-w-reading text-lg text-muted">{project.summary}</p>
 
-      <div className="shell mt-12 md:mt-16">
-        <ProjectMeta project={project} caseStudy={caseStudy} />
-        <ProjectScreenshots shots={project.screenshots} className="mt-14 md:mt-20" />
-      </div>
+      <dl className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div className="flex items-center gap-2">
+          <dt className="sr-only">Status</dt>
+          <dd>
+            <StatusPill status={project.status} />
+          </dd>
+        </div>
+        <div className="flex items-baseline gap-2">
+          <dt className="sr-only">Key metric</dt>
+          <dd className="flex items-baseline gap-2">
+            <span className="font-mono text-2xl font-semibold">{project.metric.value}</span>
+            <span className="font-mono text-meta text-muted">{project.metric.label}</span>
+          </dd>
+        </div>
+        <div>
+          <dt className="sr-only">Stack</dt>
+          <dd>
+            <ul className="flex flex-wrap gap-1.5">
+              {project.stack.map((s) => (
+                <li key={s}>
+                  <Badge variant="mono">{s}</Badge>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
 
-      <div className="shell mt-16 md:mt-24">
-        <div className="grid-page gap-y-12">
-          <aside className="lg:col-span-3">
-            <Toc items={projectSectionToc} />
-          </aside>
-          <div className="max-w-reading lg:col-span-8 lg:col-start-5">
-            {project.honestStatus ? (
-              <div className="-mt-10 mb-14">
-                <Callout type="status">{project.honestStatus}</Callout>
-              </div>
-            ) : null}
-            <ProjectSections sections={project.sections} />
-          </div>
+      {(project.links.live || project.links.repo || caseStudy) && !project.confidential ? (
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {project.links.live ? (
+            <li>
+              <a
+                className="inline-flex items-center gap-1 link"
+                href={project.links.live}
+                rel="noopener"
+              >
+                Live site <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ) : null}
+          {project.links.repo ? (
+            <li>
+              <a
+                className="inline-flex items-center gap-1 link"
+                href={project.links.repo}
+                rel="noopener"
+              >
+                Source code <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ) : null}
+          {caseStudy ? (
+            <li>
+              <Link className="link" href={`/case-studies/${caseStudy.slug}`}>
+                Read the case study
+              </Link>
+            </li>
+          ) : null}
+        </ul>
+      ) : null}
+
+      {project.confidential ? (
+        <p className="mt-6 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">
+          <Lock className="size-4" aria-hidden="true" />
+          Internal employer work: details kept generic, no screenshots or source.
+        </p>
+      ) : null}
+
+      <ProjectScreenshots shots={project.screenshots} />
+
+      <Separator className="my-12" />
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <aside className="lg:order-none">
+          <Toc items={projectSectionToc} />
+        </aside>
+        <div className="max-w-reading">
+          {project.honestStatus ? (
+            <div className="-mt-8">
+              <Callout type="status">{project.honestStatus}</Callout>
+            </div>
+          ) : null}
+          <ProjectSections sections={project.sections} />
         </div>
       </div>
     </article>

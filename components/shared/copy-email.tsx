@@ -2,6 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 type State = "idle" | "copied" | "failed";
 
@@ -25,19 +26,11 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <button
-        type="button"
-        onClick={copy}
-        className="inline-flex items-center gap-1.5 py-1 text-[0.9375rem] text-muted transition-colors duration-150 hover:text-accent"
-      >
-        {state === "copied" ? (
-          <Check className="size-4" aria-hidden="true" />
-        ) : (
-          <Copy className="size-4" strokeWidth={1.75} aria-hidden="true" />
-        )}
+    <div className="inline-flex items-center gap-3">
+      <Button variant="outline" onClick={copy}>
+        {state === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         Copy email
-      </button>
+      </Button>
       <span aria-live="polite" role="status" className="text-meta text-muted">
         {state === "copied" && "Email address copied."}
         {state === "failed" && "Couldn't copy. Select the address instead."}

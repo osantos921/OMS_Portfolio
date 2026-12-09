@@ -2,12 +2,13 @@
 
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
-/** next-themes (class strategy, no flash). */
+/** next-themes (class strategy, no flash) plus the Radix tooltip provider. */
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      {children}
+      <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
     </ThemeProvider>
   );
 }
